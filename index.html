@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Annisa ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffe1e9, #ffb6c8, #ff809b);
+    color: #8b1538;
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Background */
+.container {
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 42px;
+    color: #c21848;
+    margin-bottom: 10px;
+    animation: fadeIn 2s ease;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #a12a4b;
+    margin-bottom: 30px;
+}
+
+/* Photo */
+.photo-frame {
+    width: 230px;
+    height: 290px;
+    margin: auto;
+    padding: 8px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #c2184850;
+    animation: float 3s infinite ease-in-out;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Description */
+.card {
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 30px;
+    background: #fff0f4;
+    border: 2px solid #ff9bb5;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px #a3154030;
+}
+
+.card h2 {
+    color: #d81b60;
+    margin-bottom: 18px;
+    font-size: 25px;
+}
+
+.card p {
+    line-height: 1.9;
+    font-size: 16px;
+    text-align: justify;
+    color: #81213e;
+}
+
+/* Music */
+.music-box {
+    margin: 25px auto;
+}
+
+.play-btn {
+    background: #d81b60;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #c2184850;
+    transition: 0.3s;
+}
+
+.play-btn:hover {
+    background: #a90f43;
+    transform: scale(1.08);
+}
+
+#music-status {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #a31540;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e91e63;
+    font-size: 22px;
+    animation: rise 7s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+footer {
+    padding: 25px;
+    color: #a31540;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>About Annisa ❤️</h1>
+    <p class="subtitle">
+        A little story about a lovely girl 🌷
+    </p>
+
+    <div class="photo-frame">
+        <img
+        src="https://raw.githubusercontent.com/azkacarlin96-lab/strong-woman-/main/cyiawog"
+        alt="Foto Annisa">
+    </div>
+
+    <div class="card">
+        <h2>✨ Who Is Annisa? ✨</h2>
+
+        <p>
+        Annisa adalah perempuan cantik yang ceria dan penuh
+        semangat. Ia memiliki tubuh yang pendek, suka berbicara
+        atau yapping, dan selalu antusias dalam melakukan sesuatu.
+        Annisa juga senang bercerita tentang banyak hal dengan
+        penuh semangat sehingga membuat suasana menjadi lebih
+        ramai dan menyenangkan. Oleh karena itu, Annisa dikenal
+        sebagai perempuan cantik, pendek, banyak bicara, dan
+        selalu membawa energi positif bagi orang-orang di
+        sekitarnya.
+        </p>
+    </div>
+
+    <div class="music-box">
+        <h2 style="margin-bottom:15px;">🎵 A Song For Annisa</h2>
+
+        <audio id="myMusic" loop>
+            <source
+            src="https://raw.githubusercontent.com/azkacarlin96-lab/strong-woman-/main/Mercy"
+            type="audio/mpeg">
+        </audio>
+
+        <button class="play-btn" onclick="toggleMusic()">
+            ▶ Play Music
+        </button>
+
+        <p id="music-status">Press play to enjoy the music ❤️</p>
+    </div>
+
+</div>
+
+<footer>
+    Made with love for Annisa 💗
+    <br>
+    Stay happy and keep shining! ✨
+</footer>
+
+<script>
+const music = document.getElementById("myMusic");
+const button = document.querySelector(".play-btn");
+const statusText = document.getElementById("music-status");
+
+async function toggleMusic() {
+    if (music.paused) {
+        try {
+            await music.play();
+            button.innerHTML = "⏸ Pause Music";
+            statusText.innerHTML = "Now playing for Annisa ❤️";
+        } catch (error) {
+            statusText.innerHTML =
+            "Musik belum bisa diputar. Periksa link audio.";
+        }
+    } else {
+        music.pause();
+        button.innerHTML = "▶ Play Music";
+        statusText.innerHTML = "Music paused 💗";
+    }
+}
+
+// Floating hearts animation
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+}
+
+setInterval(createHeart, 450);
+</script>
+
+</body>
+</html>
